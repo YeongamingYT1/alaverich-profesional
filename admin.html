@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Alaverich Jasa Digital</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
+<link rel="apple-touch-icon" href="assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<style>
+  body{ background:var(--cream-2); }
+  .admin-login-wrap{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:var(--space-3); background:radial-gradient(circle at 50% 0%, #3b2c1a, var(--ink) 65%); }
+  .admin-login-card{ width:100%; max-width:380px; background:#2a2013; border:1px solid rgba(240,180,41,.3); border-radius:var(--radius-card); padding:var(--space-4); box-shadow:0 20px 50px rgba(0,0,0,.45); }
+  .admin-login-card .login-logo{ width:100%; max-width:230px; display:block; margin:0 auto 1.4rem; }
+  .admin-login-card .field label{ color:var(--gold-light); }
+  .admin-login-card .hint, .admin-login-card p{ color:rgba(251,237,211,.65); }
+  .admin-login-card p a{ color:var(--gold-light); font-weight:600; }
+  .admin-shell{ display:none; min-height:100vh; }
+  .admin-shell.active{ display:flex; }
+  .admin-sidebar{ width:230px; background:var(--ink); color:var(--cream-2); flex-shrink:0; padding:1.4rem 1rem; display:flex; flex-direction:column; }
+  .admin-sidebar .brand{ color:var(--gold-light); margin-bottom:1.6rem; font-size:1.05rem; }
+  .admin-tab{ display:flex; align-items:center; gap:.6rem; padding:.7rem .9rem; border-radius:10px; color:rgba(251,237,211,.75); font-weight:600; font-size:.92rem; cursor:pointer; margin-bottom:.3rem; }
+  .admin-tab:hover{ background:rgba(255,255,255,.06); }
+  .admin-tab.active{ background:var(--gold); color:var(--ink); }
+  .admin-main{ flex:1; padding:1.8rem; max-width:1100px; }
+  .admin-topbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:1.4rem; flex-wrap:wrap; gap:.6rem; }
+  .admin-panel{ display:none; }
+  .admin-panel.active{ display:block; }
+  .stat-cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.6rem; }
+  @media (max-width:800px){ .stat-cards{ grid-template-columns:1fr 1fr; } .admin-shell.active{ flex-direction:column; } .admin-sidebar{ width:100%; flex-direction:row; flex-wrap:wrap; } }
+  .stat-card{ background:var(--white); border-radius:14px; padding:1rem 1.2rem; border:1px solid var(--line); }
+  .stat-card .num{ font-family:var(--font-display); font-size:1.8rem; font-weight:700; }
+  table.admin-table{ width:100%; border-collapse:collapse; background:var(--white); border-radius:14px; overflow:hidden; }
+  table.admin-table th, table.admin-table td{ text-align:left; padding:.75rem .9rem; border-bottom:1px solid var(--line); font-size:.88rem; vertical-align:top; }
+  table.admin-table th{ background:var(--cream-2); font-family:var(--font-display); font-size:.8rem; }
+  .row-actions{ display:flex; gap:.4rem; flex-wrap:wrap; }
+  .row-actions button{ border:none; background:var(--cream-2); border-radius:8px; padding:.35rem .7rem; font-size:.78rem; font-weight:700; cursor:pointer; }
+  .row-actions button.danger{ background:rgba(255,107,87,.18); color:#C9412F; }
+  .row-actions button.ok{ background:rgba(17,153,142,.16); color:var(--teal-dark); }
+  .panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:.6rem; }
+  select.status-select{ padding:.35rem .6rem; border-radius:8px; border:1px solid var(--line); font-size:.82rem; }
+  .table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+  table.admin-table{ border-radius:0; }
+  .toggle-pill{ border:none; border-radius:999px; padding:.3rem .8rem; font-size:.75rem; font-weight:700; cursor:pointer; }
+  .toggle-on{ background:rgba(17,153,142,.16); color:var(--teal-dark); }
+  .toggle-off{ background:rgba(91,75,58,.14); color:var(--ink-soft); }
+  #admin-error{ color:#FF9A86; font-size:.85rem; min-height:1.2em; margin-top:.4rem; }
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div class="admin-login-wrap" id="admin-login">
+  <div class="admin-login-card">
+    <img src="assets/logo-lockup-dark.png" alt="Alaverich Jasa Digital" class="login-logo">
+    <p style="text-align:center; text-transform:none; font-size:.8rem; letter-spacing:.5px; margin-top:-.6rem;">Masuk ke Admin Panel</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" required placeholder="admin@alaverich.id">
+      </div>
+      <div class="field">
+        <label for="login-password">Kata sandi</label>
+        <input type="password" id="login-password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Masuk</button>
+      <div id="admin-error"></div>
+    </form>
+    <p style="font-size:.78rem; text-align:center; margin-top:1rem;"><a href="index.html">← Kembali ke website</a></p>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div class="admin-shell" id="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="brand"><img src="assets/logo-icon.png" alt="Logo Alaverich" class="brand-logo" style="height:34px"> Alaverich Admin</div>
+    <div class="admin-tab active" data-tab="ringkasan">📊 Ringkasan</div>
+    <div class="admin-tab" data-tab="layanan">🧩 Layanan</div>
+    <div class="admin-tab" data-tab="portofolio">🖼️ Portofolio</div>
+    <div class="admin-tab" data-tab="klien">📨 Pendaftaran Klien</div>
+    <div class="admin-tab" data-tab="ulasan">💎 Ulasan</div>
+    <div style="flex:1"></div>
+    <div class="admin-tab" id="logout-btn">🚪 Keluar</div>
+    <a href="index.html" style="font-size:.78rem; opacity:.6; padding:.5rem .9rem;">← Kembali ke website</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h2 style="margin:0">Selamat datang kembali 👋</h2>
+      <span class="badge" id="admin-email-badge"></span>
+    </div>
+
+    <!-- RINGKASAN -->
+    <div class="admin-panel active" id="panel-ringkasan">
+      <div class="stat-cards">
+        <div class="stat-card"><div class="num" id="stat-layanan">–</div><div>Layanan aktif</div></div>
+        <div class="stat-card"><div class="num" id="stat-portofolio">–</div><div>Item portofolio</div></div>
+        <div class="stat-card"><div class="num" id="stat-klien-baru">–</div><div>Pendaftaran baru</div></div>
+        <div class="stat-card"><div class="num" id="stat-ulasan-pending">–</div><div>Ulasan menunggu</div></div>
+      </div>
+      <div class="ticket-card">
+        <h3>Alur singkat</h3>
+        <p style="font-size:.9rem">Tambahkan layanan di tab <strong>Layanan</strong> terlebih dahulu — layanan ini otomatis muncul di halaman Beranda, Portofolio, dan Daftar Klien di website tanpa perlu ubah kode apa pun. Setelah itu lengkapi tab <strong>Portofolio</strong> agar tiap layanan punya contoh pekerjaan.</p>
+      </div>
+    </div>
+
+    <!-- LAYANAN -->
+    <div class="admin-panel" id="panel-layanan">
+      <div class="panel-head">
+        <h3 style="margin:0">Kelola Layanan</h3>
+        <button class="btn btn-primary btn-sm" id="add-service-btn">+ Tambah Layanan</button>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Ikon</th><th>Nama</th><th>Harga</th><th>Urutan</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="services-tbody"><tr><td colspan="6">Memuat…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PORTOFOLIO -->
+    <div class="admin-panel" id="panel-portofolio">
+      <div class="panel-head">
+        <h3 style="margin:0">Kelola Portofolio</h3>
+        <button class="btn btn-primary btn-sm" id="add-portfolio-btn">+ Tambah Portofolio</button>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Judul</th><th>Layanan</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+          <tbody id="portfolio-tbody"><tr><td colspan="4">Memuat…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- KLIEN -->
+    <div class="admin-panel" id="panel-klien">
+      <div class="panel-head"><h3 style="margin:0">Pendaftaran &amp; Pesan Klien</h3></div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Tanggal</th><th>Nama</th><th>Kontak</th><th>Layanan</th><th>Pesan</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="clients-tbody"><tr><td colspan="7">Memuat…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ULASAN -->
+    <div class="admin-panel" id="panel-ulasan">
+      <div class="panel-head"><h3 style="margin:0">Kelola Ulasan</h3></div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Nama</th><th>Layanan</th><th>Rating</th><th>Ulasan</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="reviews-tbody"><tr><td colspan="6">Memuat…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- modal form (dipakai untuk tambah/edit layanan & portofolio) -->
+<div class="modal-backdrop" id="admin-modal-backdrop">
+  <div class="modal" id="admin-modal-body"></div>
+</div>
+
+<div id="toast">
+  <div class="toast-icon pulse-ring">🏆</div>
+  <div>
+    <div class="toast-title">Judul</div>
+    <p class="toast-text">Teks</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

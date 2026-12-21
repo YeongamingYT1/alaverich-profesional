@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio & Ulasan — Alaverich Jasa Digital</title>
+<meta name="description" content="Lihat portofolio website, redesign, desain media sosial, dan video dari Alaverich Jasa Digital, lalu beri ulasanmu sendiri.">
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
+<link rel="apple-touch-icon" href="assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div id="loader">
+  <img src="assets/logo-icon.png" alt="" class="loader-logo">
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-label">Membuka peta portofolio…</div>
+</div>
+<div id="cursor-coin"></div>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand"><img src="assets/logo-icon.png" alt="Logo Alaverich" class="brand-logo"> Alaverich</a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="portfolio.html">Portofolio</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="daftar-klien.html">Daftar Klien</a>
+      <a href="daftar-klien.html" class="btn btn-primary nav-cta shimmer">Mulai Quest</a>
+    </div>
+    <button class="nav-toggle" aria-label="Buka menu">☰</button>
+  </div>
+</nav>
+
+<header class="container" style="padding-top:var(--space-5); padding-bottom:0;">
+  <div class="eyebrow"><span class="dot"></span> Peta Quest</div>
+  <h1 style="max-width:16ch">Portofolio tiap layanan, lengkap dengan ulasan klien</h1>
+  <p class="lead" style="max-width:60ch">Pilih jenis layanan untuk melihat contoh pekerjaan kami, atau langsung gulir ke bawah untuk membaca &amp; menulis ulasan.</p>
+</header>
+
+<section style="padding-top:var(--space-4)">
+  <div class="container">
+    <div class="chip-group reveal in" id="filter-chips">
+      <button class="chip active" data-slug="all">Semua Layanan</button>
+      <!-- chip layanan lain diisi otomatis dari Firestore -->
+    </div>
+
+    <div class="grid-3" id="portfolio-grid" style="margin-top:var(--space-4)">
+      <div class="ticket-card skeleton" style="height:260px"></div>
+      <div class="ticket-card skeleton" style="height:260px"></div>
+      <div class="ticket-card skeleton" style="height:260px"></div>
+    </div>
+    <div id="portfolio-empty" class="empty-state" style="display:none; margin-top:var(--space-4)">
+      <h3>Belum ada portofolio untuk layanan ini</h3>
+      <p>Tim kami sedang menyiapkan contoh pekerjaan terbaru. Coba pilih layanan lain, atau hubungi kami langsung lewat halaman Daftar Klien.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ULASAN ===================== -->
+<section class="section-alt" id="ulasan">
+  <div class="container grid-2" style="align-items:flex-start">
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot"></span> Tulis ulasan</div>
+      <h2>Sudah pernah pakai jasa kami?</h2>
+      <p>Ceritakan pengalamanmu. Ulasan akan tampil setelah diperiksa singkat oleh admin kami.</p>
+
+      <form id="review-form" class="ticket-card" style="margin-top:1.2rem">
+        <div class="field">
+          <label for="r-service">Layanan yang kamu ulas</label>
+          <select id="r-service" required>
+            <option value="">Memuat daftar layanan…</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Beri rating</label>
+          <div class="gem-rating" id="gem-rating" data-value="0">
+            <svg class="gem" data-v="1" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 9l10 13L22 9z"/></svg>
+            <svg class="gem" data-v="2" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 9l10 13L22 9z"/></svg>
+            <svg class="gem" data-v="3" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 9l10 13L22 9z"/></svg>
+            <svg class="gem" data-v="4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 9l10 13L22 9z"/></svg>
+            <svg class="gem" data-v="5" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 9l10 13L22 9z"/></svg>
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-name">Nama kamu</label>
+          <input type="text" id="r-name" required placeholder="Nama atau nama usaha">
+        </div>
+        <div class="field">
+          <label for="r-comment">Ulasan</label>
+          <textarea id="r-comment" required placeholder="Ceritakan pengalamanmu bekerja sama dengan Alaverich…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-teal" id="review-submit-btn">Kirim Ulasan</button>
+      </form>
+    </div>
+
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot"></span> Achievement unlocked</div>
+      <h2>Ulasan dari klien</h2>
+      <div id="review-list" style="display:flex; flex-direction:column; gap:1rem; margin-top:1rem;">
+        <div class="ticket-card skeleton" style="height:110px"></div>
+        <div class="ticket-card skeleton" style="height:110px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img src="assets/logo-lockup-dark.png" alt="Alaverich Jasa Digital" class="footer-logo">
+      <p>Jasa digital untuk website, redesign, media sosial, dan video.</p>
+    </div>
+    <div>
+      <h4>Jelajahi</h4>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="about.html">Tentang Kami</a>
+        <a href="daftar-klien.html">Daftar Klien</a>
+      </div>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <div class="footer-links">
+        <a href="mailto:halo@alaverich.id">halo@alaverich.id</a>
+        <a href="https://wa.me/6281234567890">WhatsApp Admin</a>
+        <a href="admin.html" style="opacity:.6">Admin Panel</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> Alaverich Jasa Digital.</span>
+    <span>Dibuat dengan 🪙 dan banyak kopi.</span>
+  </div>
+</footer>
+
+<!-- modal detail portofolio -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<div id="toast">
+  <div class="toast-icon pulse-ring">🏆</div>
+  <div>
+    <div class="toast-title">Judul</div>
+    <p class="toast-text">Teks</p>
+  </div>
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/portfolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alaverich Jasa Digital — Naikkan Level Bisnismu</title>
+<meta name="description" content="Alaverich Jasa Digital: pembuatan website, redesign website, desain media sosial, dan video editing. Pilih layananmu, lihat portofolio, dan daftar jadi klien.">
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
+<link rel="apple-touch-icon" href="assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div id="loader">
+  <img src="assets/logo-icon.png" alt="" class="loader-logo">
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-label">Memuat quest-board Alaverich…</div>
+</div>
+
+<div id="cursor-coin"></div>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-icon.png" alt="Logo Alaverich" class="brand-logo"> Alaverich
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="portfolio.html">Portofolio</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="daftar-klien.html">Daftar Klien</a>
+      <a href="daftar-klien.html" class="btn btn-primary nav-cta shimmer">Mulai Quest</a>
+    </div>
+    <button class="nav-toggle" aria-label="Buka menu">☰</button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="container" style="padding-top:var(--space-5)">
+  <div class="grid-2" data-parallax>
+    <div class="reveal in">
+      <div class="eyebrow"><span class="dot"></span> Studio digital serba bisa</div>
+      <h1>Naikkan level bisnismu, satu quest digital dalam satu waktu.</h1>
+      <p class="lead">Alaverich Jasa Digital membantu usahamu tampil lebih meyakinkan lewat website, redesign, desain media sosial, dan video — dikerjakan rapi, dilaporkan jelas, selesai tepat waktu.</p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; margin:1.6rem 0;">
+        <a href="daftar-klien.html" class="btn btn-primary shimmer">Mulai Quest-mu</a>
+        <a href="portfolio.html" class="btn btn-ghost">Lihat Portofolio</a>
+      </div>
+      <div style="display:flex; gap:var(--space-5); flex-wrap:wrap; margin-top:var(--space-4)">
+        <div>
+          <h3 style="margin-bottom:.1em"><span data-count="120">0</span>+</h3>
+          <p style="margin:0; font-size:.85rem">Proyek selesai</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:.1em"><span data-count="98">0</span>%</h3>
+          <p style="margin:0; font-size:.85rem">Klien puas</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:.1em"><span data-count="4">0</span> Layanan</h3>
+          <p style="margin:0; font-size:.85rem">Siap dipilih</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal in" style="position:relative; height:380px;">
+      <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+        <div class="hero-medallion pulse-ring">
+          <img src="assets/logo-icon.png" alt="Lambang Alaverich">
+        </div>
+      </div>
+      <div class="float-badge" data-depth="1.4" style="top:8%; left:12%; font-size:2.6rem;">🖥️</div>
+      <div class="float-badge b2" data-depth="2" style="top:12%; right:8%; font-size:2.6rem;">🎨</div>
+      <div class="float-badge b3" data-depth="1.8" style="bottom:14%; left:6%; font-size:2.6rem;">📱</div>
+      <div class="float-badge b4" data-depth="1.2" style="bottom:6%; right:16%; font-size:2.6rem;">🎬</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== QUEST / LAYANAN ===================== -->
+<section>
+  <div class="container">
+    <div class="center reveal" style="max-width:620px; margin-bottom:var(--space-4)">
+      <div class="eyebrow center" style="justify-content:center"><span class="dot"></span> Papan Quest</div>
+      <h2>Pilih quest yang ingin kamu selesaikan</h2>
+      <p class="center">Empat jalur layanan utama — setiap quest datang dengan portofolio, harga mulai, dan tim yang siap eksekusi.</p>
+    </div>
+    <div class="grid-4" id="quest-grid">
+      <!-- diisi otomatis dari Firestore, lihat js/home.js -->
+      <div class="ticket-card skeleton" style="height:230px"></div>
+      <div class="ticket-card skeleton" style="height:230px"></div>
+      <div class="ticket-card skeleton" style="height:230px"></div>
+      <div class="ticket-card skeleton" style="height:230px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STAT SHEET ===================== -->
+<section class="section-alt">
+  <div class="container grid-2">
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot"></span> Character sheet</div>
+      <h2>Kenapa klien betah lanjut ke quest berikutnya</h2>
+      <p>Bukan cuma soal desain bagus — ini soal proses yang bisa diandalkan dari brief pertama sampai file final dikirim.</p>
+    </div>
+    <div class="reveal" style="display:flex; flex-direction:column; gap:1.1rem;">
+      <div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:.9rem; margin-bottom:.4em;"><span>Kreativitas</span><span>95</span></div>
+        <div class="stat-bar"><span data-fill="95"></span></div>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:.9rem; margin-bottom:.4em;"><span>Kecepatan pengerjaan</span><span>90</span></div>
+        <div class="stat-bar"><span data-fill="90"></span></div>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:.9rem; margin-bottom:.4em;"><span>Komunikasi</span><span>93</span></div>
+        <div class="stat-bar"><span data-fill="93"></span></div>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:.9rem; margin-bottom:.4em;"><span>Konsistensi revisi</span><span>96</span></div>
+        <div class="stat-bar"><span data-fill="96"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ULASAN ===================== -->
+<section>
+  <div class="container">
+    <div class="center reveal" style="max-width:600px; margin-bottom:var(--space-4)">
+      <div class="eyebrow center" style="justify-content:center"><span class="dot"></span> Achievement unlocked</div>
+      <h2>Kata mereka yang sudah menyelesaikan quest</h2>
+    </div>
+    <div class="grid-3" id="review-grid">
+      <div class="ticket-card skeleton" style="height:170px"></div>
+      <div class="ticket-card skeleton" style="height:170px"></div>
+      <div class="ticket-card skeleton" style="height:170px"></div>
+    </div>
+    <div class="center" style="margin-top:var(--space-3)">
+      <a href="portfolio.html#ulasan" class="btn btn-ghost btn-sm">Tulis ulasanmu sendiri</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section-alt">
+  <div class="container center" style="max-width:640px">
+    <h2>Siap memulai quest digitalmu?</h2>
+    <p class="center">Isi formulir pendaftaran klien, ceritakan kebutuhanmu, dan tim Alaverich akan menghubungimu untuk langkah selanjutnya.</p>
+    <a href="daftar-klien.html" class="btn btn-primary shimmer">Daftar Sebagai Klien</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img src="assets/logo-lockup-dark.png" alt="Alaverich Jasa Digital" class="footer-logo">
+      <p>Jasa digital untuk website, redesign, media sosial, dan video — dikerjakan seperti menyelesaikan quest: jelas tahapannya, jelas hasilnya.</p>
+    </div>
+    <div>
+      <h4>Jelajahi</h4>
+      <div class="footer-links">
+        <a href="portfolio.html">Portofolio</a>
+        <a href="about.html">Tentang Kami</a>
+        <a href="daftar-klien.html">Daftar Klien</a>
+      </div>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <div class="footer-links">
+        <a href="mailto:halo@alaverich.id">halo@alaverich.id</a>
+        <a href="https://wa.me/6281234567890">WhatsApp Admin</a>
+        <a href="admin.html" style="opacity:.6">Admin Panel</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> Alaverich Jasa Digital. Seluruh hak cipta dilindungi.</span>
+    <span>Dibuat dengan 🪙 dan banyak kopi.</span>
+  </div>
+</footer>
+
+<div id="toast">
+  <div class="toast-icon pulse-ring">🏆</div>
+  <div>
+    <div class="toast-title">Judul</div>
+    <p class="toast-text">Teks</p>
+  </div>
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

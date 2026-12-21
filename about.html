@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang Kami — Alaverich Jasa Digital</title>
+<meta name="description" content="Kenali Alaverich Jasa Digital, alur pengerjaan tiap quest, nilai-nilai kami, dan pertanyaan yang sering ditanyakan calon klien.">
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
+<link rel="apple-touch-icon" href="assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<style>
+  .level-track{ position:relative; display:flex; justify-content:space-between; margin-top:3.5rem; gap:1rem; }
+  .level-track::before{ content:""; position:absolute; top:34px; left:34px; right:34px; height:4px; background:var(--line); border-radius:99px; }
+  .track-fill{ content:""; position:absolute; top:34px; left:34px; height:4px; background:linear-gradient(90deg,var(--teal),var(--gold)); border-radius:99px; width:0%; transition:width 1.4s cubic-bezier(.2,.8,.3,1); z-index:1; }
+  .level-node{ position:relative; width:25%; text-align:center; z-index:2; }
+  .level-node .node-circle{ width:66px; height:66px; border-radius:50%; background:var(--white); border:3px solid var(--bronze); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin:0 auto .9rem; box-shadow:var(--shadow-sm); }
+  .level-node h3{ font-size:1rem; margin-bottom:.3em; }
+  .level-node p{ font-size:.82rem; max-width:22ch; margin:0 auto; }
+  @media (max-width:760px){
+    .level-track{ flex-direction:column; gap:2rem; }
+    .level-track::before, .track-fill{ left:34px; top:0; bottom:0; right:auto; width:4px !important; height:auto !important; }
+    .level-node{ width:100%; display:flex; gap:1rem; text-align:left; align-items:flex-start; }
+    .level-node .node-circle{ margin:0; flex-shrink:0; }
+    .level-node p{ max-width:none; }
+  }
+
+  details.faq{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius-sm); padding:1.1rem 1.3rem; margin-bottom:.8rem; }
+  details.faq summary{ cursor:pointer; font-weight:700; font-family:var(--font-display); list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details.faq summary::-webkit-details-marker{ display:none; }
+  details.faq summary::after{ content:"＋"; color:var(--bronze); font-size:1.2rem; transition:transform .2s ease; }
+  details.faq[open] summary::after{ content:"－"; }
+  details.faq p{ margin:.8rem 0 0; }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <img src="assets/logo-icon.png" alt="" class="loader-logo">
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-label">Membuka lore Alaverich…</div>
+</div>
+<div id="cursor-coin"></div>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand"><img src="assets/logo-icon.png" alt="Logo Alaverich" class="brand-logo"> Alaverich</a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="portfolio.html">Portofolio</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="daftar-klien.html">Daftar Klien</a>
+      <a href="daftar-klien.html" class="btn btn-primary nav-cta shimmer">Mulai Quest</a>
+    </div>
+    <button class="nav-toggle" aria-label="Buka menu">☰</button>
+  </div>
+</nav>
+
+<header class="container" style="padding-top:var(--space-5); padding-bottom:0;">
+  <div class="grid-2">
+    <div class="reveal in">
+      <div class="eyebrow"><span class="dot"></span> Lore Alaverich</div>
+      <h1>Studio kecil yang serius soal hasil, santai soal prosesnya.</h1>
+      <p class="lead">Alaverich Jasa Digital lahir dari kebiasaan sederhana: perlakukan setiap pekerjaan klien seperti quest yang harus benar-benar selesai — bukan sekadar dikirim lalu dilupakan.</p>
+    </div>
+    <div class="reveal in" style="display:flex; align-items:center; justify-content:center;">
+      <div style="font-size:7rem;" class="float-badge">🗺️</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="center reveal" style="max-width:640px; margin-bottom:1rem">
+      <div class="eyebrow center" style="justify-content:center"><span class="dot"></span> Alur quest</div>
+      <h2>Begini tahapan setiap layanan kami kerjakan</h2>
+      <p class="center">Empat tahap yang sama, dipakai untuk website, redesign, desain media sosial, maupun video — supaya kamu selalu tahu posisi quest-mu sekarang.</p>
+    </div>
+
+    <div class="level-track" id="level-track">
+      <div class="track-fill" id="track-fill"></div>
+      <div class="level-node reveal">
+        <div class="node-circle">💬</div>
+        <h3>1. Konsultasi</h3>
+        <p>Diskusi kebutuhan, target, dan anggaran lewat form Daftar Klien atau chat langsung.</p>
+      </div>
+      <div class="level-node reveal" style="transition-delay:.1s">
+        <div class="node-circle">📝</div>
+        <h3>2. Konsep &amp; Draft</h3>
+        <p>Kami susun konsep awal — wireframe, moodboard, atau storyboard, tergantung layanan.</p>
+      </div>
+      <div class="level-node reveal" style="transition-delay:.2s">
+        <div class="node-circle">⚙️</div>
+        <h3>3. Produksi</h3>
+        <p>Pengerjaan penuh sampai jadi, dengan update progres berkala.</p>
+      </div>
+      <div class="level-node reveal" style="transition-delay:.3s">
+        <div class="node-circle">🏁</div>
+        <h3>4. Revisi &amp; Serah Terima</h3>
+        <p>Revisi wajar sesuai kesepakatan, lalu file/akses final diserahkan sepenuhnya ke kamu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="center reveal" style="max-width:600px; margin-bottom:var(--space-4)">
+      <div class="eyebrow center" style="justify-content:center"><span class="dot"></span> Nilai kami</div>
+      <h2>Yang kami pegang di setiap quest</h2>
+    </div>
+    <div class="grid-4">
+      <div class="ticket-card reveal">
+        <div style="font-size:1.8rem; margin-bottom:.5rem;">💰</div>
+        <h3>Harga jujur</h3>
+        <p style="font-size:.9rem">Harga dan cakupan kerja disepakati di awal, tidak ada biaya siluman di tengah jalan.</p>
+      </div>
+      <div class="ticket-card reveal" style="transition-delay:.08s">
+        <div style="font-size:1.8rem; margin-bottom:.5rem;">🗣️</div>
+        <h3>Komunikasi dua arah</h3>
+        <p style="font-size:.9rem">Kamu selalu tahu progres pengerjaan, bukan menunggu tanpa kabar.</p>
+      </div>
+      <div class="ticket-card reveal" style="transition-delay:.16s">
+        <div style="font-size:1.8rem; margin-bottom:.5rem;">🔁</div>
+        <h3>Revisi tanpa drama</h3>
+        <p style="font-size:.9rem">Jumlah revisi wajar sudah termasuk, diajukan dengan catatan yang jelas.</p>
+      </div>
+      <div class="ticket-card reveal" style="transition-delay:.24s">
+        <div style="font-size:1.8rem; margin-bottom:.5rem;">📦</div>
+        <h3>Hasil yang bisa dipakai</h3>
+        <p style="font-size:.9rem">Bukan cuma indah — tapi siap dipakai berjualan atau promosi hari itu juga.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="max-width:760px">
+    <div class="center reveal" style="margin-bottom:var(--space-4)">
+      <div class="eyebrow center" style="justify-content:center"><span class="dot"></span> Sering ditanyakan</div>
+      <h2>Pertanyaan yang sering muncul</h2>
+    </div>
+
+    <details class="faq reveal" open>
+      <summary>Berapa lama pengerjaan biasanya selesai?</summary>
+      <p>Tergantung layanan dan kompleksitas: website profil sekitar 5–10 hari kerja, redesign 3–7 hari, desain media sosial per batch 2–4 hari, dan video editing 2–5 hari. Estimasi pasti diberikan setelah konsultasi.</p>
+    </details>
+    <details class="faq reveal">
+      <summary>Bagaimana cara pembayarannya?</summary>
+      <p>Umumnya DP di awal untuk mulai produksi, dan pelunasan saat file/akses final diserahkan. Detail nominal dan metode dibahas langsung setelah pendaftaran klien.</p>
+    </details>
+    <details class="faq reveal">
+      <summary>Apakah harga di portofolio sudah final?</summary>
+      <p>Harga yang tercantum adalah harga mulai (starting price). Harga akhir menyesuaikan kompleksitas dan jumlah halaman/konten — semua akan diinfokan sebelum pengerjaan dimulai, tidak ada kejutan.</p>
+    </details>
+    <details class="faq reveal">
+      <summary>Bisa minta revisi berapa kali?</summary>
+      <p>Setiap layanan punya jatah revisi wajar yang disepakati di awal. Revisi di luar cakupan awal (misalnya ganti konsep total) akan diinfokan dulu sebelum dikerjakan.</p>
+    </details>
+    <details class="faq reveal">
+      <summary>Bagaimana cara mulai menggunakan jasa Alaverich?</summary>
+      <p>Isi formulir di halaman Daftar Klien dengan kebutuhanmu, lalu tim kami akan menghubungi untuk konfirmasi detail dan jadwal pengerjaan.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container center" style="max-width:640px">
+    <h2>Siap mulai quest bareng Alaverich?</h2>
+    <p class="center">Daftar sekarang, ceritakan kebutuhanmu, dan kami yang urus sisanya.</p>
+    <a href="daftar-klien.html" class="btn btn-primary shimmer">Daftar Sebagai Klien</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img src="assets/logo-lockup-dark.png" alt="Alaverich Jasa Digital" class="footer-logo">
+      <p>Jasa digital untuk website, redesign, media sosial, dan video.</p>
+    </div>
+    <div>
+      <h4>Jelajahi</h4>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="portfolio.html">Portofolio</a>
+        <a href="daftar-klien.html">Daftar Klien</a>
+      </div>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <div class="footer-links">
+        <a href="mailto:halo@alaverich.id">halo@alaverich.id</a>
+        <a href="https://wa.me/6281234567890">WhatsApp Admin</a>
+        <a href="admin.html" style="opacity:.6">Admin Panel</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> Alaverich Jasa Digital.</span>
+    <span>Dibuat dengan 🪙 dan banyak kopi.</span>
+  </div>
+</footer>
+
+<div id="toast">
+  <div class="toast-icon pulse-ring">🏆</div>
+  <div>
+    <div class="toast-title">Judul</div>
+    <p class="toast-text">Teks</p>
+  </div>
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="js/main.js"></script>
+<script>
+  const track = document.getElementById("level-track");
+  const fill = document.getElementById("track-fill");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => { if (en.isIntersecting) { fill.style.width = "100%"; obs.disconnect(); } });
+    }, { threshold: .3 }).observe(track);
+  } else { fill.style.width = "100%"; }
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Klien — Alaverich Jasa Digital</title>
+<meta name="description" content="Daftar sebagai klien Alaverich Jasa Digital dan mulai quest digitalmu: website, redesign, desain media sosial, atau video editing.">
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
+<link rel="apple-touch-icon" href="assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div id="loader">
+  <img src="assets/logo-icon.png" alt="" class="loader-logo">
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-label">Menyiapkan lembar pendaftaran…</div>
+</div>
+<div id="cursor-coin"></div>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand"><img src="assets/logo-icon.png" alt="Logo Alaverich" class="brand-logo"> Alaverich</a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="portfolio.html">Portofolio</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="daftar-klien.html">Daftar Klien</a>
+      <a href="daftar-klien.html" class="btn btn-primary nav-cta shimmer">Mulai Quest</a>
+    </div>
+    <button class="nav-toggle" aria-label="Buka menu">☰</button>
+  </div>
+</nav>
+
+<header class="container" style="padding-top:var(--space-5); padding-bottom:0;">
+  <div class="center reveal in" style="max-width:640px">
+    <div class="eyebrow center" style="justify-content:center"><span class="dot"></span> Mulai quest baru</div>
+    <h1>Daftarkan dirimu sebagai klien</h1>
+    <p class="center lead">Isi data di bawah ini — anggap saja seperti membuat karakter baru sebelum memulai quest. Tim Alaverich akan menghubungimu lewat email atau WhatsApp dalam 1x24 jam.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container" style="max-width:720px">
+
+    <form id="client-form" class="ticket-card reveal in" style="padding:var(--space-4)">
+      <div class="field">
+        <label>Pilih layanan</label>
+        <div class="chip-group" id="service-chips" data-value="">
+          <!-- diisi otomatis dari Firestore -->
+        </div>
+        <input type="hidden" id="service-id" required>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="c-name">Nama lengkap</label>
+          <input type="text" id="c-name" required placeholder="Nama kamu">
+        </div>
+        <div class="field">
+          <label for="c-business">Nama usaha (opsional)</label>
+          <input type="text" id="c-business" placeholder="Toko / brand / usahamu">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" required placeholder="nama@email.com">
+        </div>
+        <div class="field">
+          <label for="c-phone">Nomor WhatsApp</label>
+          <input type="tel" id="c-phone" required placeholder="08xxxxxxxxxx">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="c-budget">Perkiraan anggaran (opsional)</label>
+        <select id="c-budget">
+          <option value="">Belum tahu / fleksibel</option>
+          <option value="< Rp500rb">Di bawah Rp500.000</option>
+          <option value="Rp500rb - Rp1,5jt">Rp500.000 – Rp1.500.000</option>
+          <option value="Rp1,5jt - Rp5jt">Rp1.500.000 – Rp5.000.000</option>
+          <option value="> Rp5jt">Di atas Rp5.000.000</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="c-message">Ceritakan kebutuhanmu</label>
+        <textarea id="c-message" required placeholder="Contoh: Saya butuh website toko online sederhana untuk jualan baju, dengan 4-5 halaman…"></textarea>
+        <div class="hint">Semakin detail, semakin cepat tim kami menyiapkan rencana quest-mu.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary shimmer" id="client-submit-btn" style="width:100%; justify-content:center;">Daftar &amp; Mulai Quest</button>
+      <p style="font-size:.78rem; text-align:center; margin-top:.9rem;">Data kamu hanya digunakan tim Alaverich untuk menindaklanjuti kebutuhan jasa digital.</p>
+    </form>
+
+    <div id="client-success" class="ticket-card reveal" style="display:none; padding:var(--space-5); text-align:center;">
+      <div style="font-size:3.4rem; margin-bottom:.6rem;" class="pop-in">🏆</div>
+      <h2>Quest diterima!</h2>
+      <p class="center">Terima kasih, pendaftaranmu sudah masuk ke papan quest kami. Tim Alaverich akan menghubungimu lewat email atau WhatsApp dalam 1x24 jam.</p>
+      <div style="display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+        <a href="portfolio.html" class="btn btn-ghost btn-sm">Lihat Portofolio Sambil Menunggu</a>
+        <a href="https://wa.me/6281234567890" class="btn btn-teal btn-sm" target="_blank" rel="noopener">Chat WhatsApp Sekarang</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <img src="assets/logo-lockup-dark.png" alt="Alaverich Jasa Digital" class="footer-logo">
+      <p>Jasa digital untuk website, redesign, media sosial, dan video.</p>
+    </div>
+    <div>
+      <h4>Jelajahi</h4>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="portfolio.html">Portofolio</a>
+        <a href="about.html">Tentang Kami</a>
+      </div>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <div class="footer-links">
+        <a href="mailto:halo@alaverich.id">halo@alaverich.id</a>
+        <a href="https://wa.me/6281234567890">WhatsApp Admin</a>
+        <a href="admin.html" style="opacity:.6">Admin Panel</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> Alaverich Jasa Digital.</span>
+    <span>Dibuat dengan 🪙 dan banyak kopi.</span>
+  </div>
+</footer>
+
+<div id="toast">
+  <div class="toast-icon pulse-ring">🏆</div>
+  <div>
+    <div class="toast-title">Judul</div>
+    <p class="toast-text">Teks</p>
+  </div>
+</div>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/daftar-klien.js"></script>
+</body>
+</html>
